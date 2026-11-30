@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>swoof-intro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #stage-wrap {
+      position: relative;
+      aspect-ratio: 960 / 540;
+      width: min(100vw, 960px, calc(100vh * 960 / 540));
+      height: auto;
+      max-height: 100vh;
+      background: #101b30;
+    }
+    #stage {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* HTML overlay in stage-pixel space, scaled to match the canvas CSS box */
+    #stage-hud {
+      position: absolute;
+      left: 0; top: 0;
+      width: 960px;
+      height: 540px;
+      transform-origin: 0 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #stage-hud .swoof-hud {
+      position: absolute;
+      pointer-events: auto;
+      box-sizing: border-box;
+      line-height: 1.15;
+      white-space: pre-wrap;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      color: #f0f0f0;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      cursor: default;
+    }
+    #stage-hud button.swoof-hud {
+      cursor: pointer;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+    }
+    #stage-hud button.swoof-hud:hover {
+      background: rgba(255,255,255,0.18);
+    }
+    #stage-hud input.swoof-hud, #stage-hud textarea.swoof-hud {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 2px 4px;
+    }
+    #stage-hud textarea.swoof-hud {
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="stage" width="960" height="540" aria-label="swoof-intro"></canvas>
+    <div id="stage-hud" aria-hidden="false"></div>
+  </div>
+  <script src="swflib.js"></script>
+  <script src="timeline-data.js"></script>
+  <script src="bundle.js"></script>
+</body>
+</html>
