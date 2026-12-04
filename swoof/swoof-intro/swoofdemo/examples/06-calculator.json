@@ -1,0 +1,976 @@
+{
+ "format": "swoof-studio",
+ "version": 1,
+ "stage": {
+  "width": 800,
+  "height": 450,
+  "frameRate": 24,
+  "background": "#11141c"
+ },
+ "scenes": [
+  {
+   "id": "calculator",
+   "name": "Calculator",
+   "durationFrames": 1,
+   "startFrame": 1,
+   "loop": false,
+   "layers": [
+    {
+     "id": "display",
+     "name": "Display",
+     "order": 0
+    },
+    {
+     "id": "keypad",
+     "name": "Keypad",
+     "order": 1
+    }
+   ],
+   "elements": [
+    {
+     "id": "calc-backdrop",
+     "name": "Backdrop",
+     "type": "rectangle",
+     "x": 400,
+     "y": 225,
+     "width": 800,
+     "height": 450,
+     "fill": "#1d2433",
+     "strokeWidth": 0,
+     "gradient": {
+      "type": "radial",
+      "endColor": "#0b0d13",
+      "focus": 0,
+      "stops": [
+       {
+        "ratio": 0,
+        "color": "#262f42"
+       },
+       {
+        "ratio": 1,
+        "color": "#0b0d13"
+       }
+      ]
+     },
+     "layerId": "display"
+    },
+    {
+     "id": "calc-body",
+     "name": "Keypad Body",
+     "type": "roundedRectangle",
+     "x": 563,
+     "y": 225,
+     "width": 404,
+     "height": 404,
+     "cornerRadius": 26,
+     "fill": "#2a3245",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#1a2030",
+      "angle": 90
+     },
+     "stroke": "#3c475f",
+     "strokeWidth": 1,
+     "effect": {
+      "type": "shadow",
+      "blurX": 30,
+      "blurY": 30,
+      "color": "#000000",
+      "alpha": 0.6,
+      "distance": 12,
+      "angle": 90
+     },
+     "layerId": "display"
+    },
+    {
+     "id": "calc-accent",
+     "name": "Accent Bar",
+     "type": "roundedRectangle",
+     "x": 72,
+     "y": 46,
+     "width": 76,
+     "height": 6,
+     "cornerRadius": 3,
+     "fill": "#ff9f43",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#f0662b",
+      "angle": 0
+     },
+     "strokeWidth": 0,
+     "layerId": "display"
+    },
+    {
+     "id": "title",
+     "name": "Title",
+     "type": "text",
+     "text": "Calculator",
+     "x": 196,
+     "y": 91,
+     "width": 324,
+     "height": 65,
+     "fontSize": 40,
+     "textColor": "#ffffff",
+     "textAlign": "left",
+     "bold": true,
+     "layerId": "display",
+     "fontFamily": "Arial Black"
+    },
+    {
+     "id": "label",
+     "name": "Display label",
+     "type": "text",
+     "text": "EXPRESSION",
+     "x": 196,
+     "y": 163,
+     "width": 324,
+     "height": 35,
+     "fontSize": 14,
+     "textColor": "#ffb86b",
+     "textAlign": "left",
+     "bold": true,
+     "layerId": "display"
+    },
+    {
+     "id": "display-back",
+     "name": "Display background",
+     "type": "roundedRectangle",
+     "x": 194,
+     "y": 220,
+     "width": 326,
+     "height": 82,
+     "fill": "#132019",
+     "stroke": "#3f5a48",
+     "strokeWidth": 1.5,
+     "layerId": "display",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#0b140f",
+      "angle": 90
+     },
+     "cornerRadius": 14,
+     "effect": {
+      "type": "glow",
+      "blurX": 16,
+      "blurY": 16,
+      "color": "#5effa0",
+      "alpha": 0.18
+     }
+    },
+    {
+     "id": "expression",
+     "name": "Expression",
+     "type": "text",
+     "inputText": true,
+     "text": "",
+     "x": 194,
+     "y": 220,
+     "width": 302,
+     "height": 58,
+     "textColor": "#b8ffcf",
+     "fontFamily": "monospace",
+     "fontSize": 31,
+     "textAlign": "right",
+     "layerId": "display"
+    },
+    {
+     "id": "guide",
+     "name": "Operating instructions",
+     "type": "text",
+     "text": "Type an expression or use the keypad.\nPress Enter or = to calculate.",
+     "x": 196,
+     "y": 328,
+     "width": 324,
+     "height": 84,
+     "fontSize": 15,
+     "textColor": "#9aa6b8",
+     "textAlign": "left",
+     "bold": false,
+     "layerId": "display"
+    },
+    {
+     "id": "key-clear",
+     "name": "Clear",
+     "type": "roundedRectangle",
+     "text": "C",
+     "x": 422,
+     "y": 77,
+     "width": 82,
+     "height": 60,
+     "fill": "#ff6b6b",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#ffffff",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "clear"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d94848",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-open-parenthesis",
+     "name": "Open parenthesis",
+     "type": "roundedRectangle",
+     "text": "(",
+     "x": 516,
+     "y": 77,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "("
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-close-parenthesis",
+     "name": "Close parenthesis",
+     "type": "roundedRectangle",
+     "text": ")",
+     "x": 610,
+     "y": 77,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": ")"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-backspace",
+     "name": "Backspace",
+     "type": "roundedRectangle",
+     "text": "\u232b",
+     "x": 704,
+     "y": 77,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "backspace"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-7",
+     "name": "7",
+     "type": "roundedRectangle",
+     "text": "7",
+     "x": 422,
+     "y": 151,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "7"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-8",
+     "name": "8",
+     "type": "roundedRectangle",
+     "text": "8",
+     "x": 516,
+     "y": 151,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "8"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-9",
+     "name": "9",
+     "type": "roundedRectangle",
+     "text": "9",
+     "x": 610,
+     "y": 151,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "9"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-divide",
+     "name": "Divide",
+     "type": "roundedRectangle",
+     "text": "\u00f7",
+     "x": 704,
+     "y": 151,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "\u00f7"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-4",
+     "name": "4",
+     "type": "roundedRectangle",
+     "text": "4",
+     "x": 422,
+     "y": 225,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "4"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-5",
+     "name": "5",
+     "type": "roundedRectangle",
+     "text": "5",
+     "x": 516,
+     "y": 225,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "5"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-6",
+     "name": "6",
+     "type": "roundedRectangle",
+     "text": "6",
+     "x": 610,
+     "y": 225,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "6"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-multiply",
+     "name": "Multiply",
+     "type": "roundedRectangle",
+     "text": "\u00d7",
+     "x": 704,
+     "y": 225,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "\u00d7"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-1",
+     "name": "1",
+     "type": "roundedRectangle",
+     "text": "1",
+     "x": 422,
+     "y": 299,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "1"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-2",
+     "name": "2",
+     "type": "roundedRectangle",
+     "text": "2",
+     "x": 516,
+     "y": 299,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "2"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-3",
+     "name": "3",
+     "type": "roundedRectangle",
+     "text": "3",
+     "x": 610,
+     "y": 299,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "3"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-subtract",
+     "name": "Subtract",
+     "type": "roundedRectangle",
+     "text": "\u2212",
+     "x": 704,
+     "y": 299,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "\u2212"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    },
+    {
+     "id": "key-0",
+     "name": "0",
+     "type": "roundedRectangle",
+     "text": "0",
+     "x": 422,
+     "y": 373,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "0"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-decimal-point",
+     "name": "Decimal point",
+     "type": "roundedRectangle",
+     "text": ".",
+     "x": 516,
+     "y": 373,
+     "width": 82,
+     "height": 60,
+     "fill": "#f4f1ea",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#1b1f27",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "."
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#d8d2c4",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-equals",
+     "name": "Equals",
+     "type": "roundedRectangle",
+     "text": "=",
+     "x": 610,
+     "y": 373,
+     "width": 82,
+     "height": 60,
+     "fill": "#ff9f43",
+     "strokeWidth": 0,
+     "fontSize": 27,
+     "textColor": "#ffffff",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "evaluate"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "glow",
+      "blurX": 16,
+      "blurY": 16,
+      "color": "#ff8a3d",
+      "alpha": 0.6
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#f0662b",
+      "angle": 90
+     }
+    },
+    {
+     "id": "key-add",
+     "name": "Add",
+     "type": "roundedRectangle",
+     "text": "+",
+     "x": 704,
+     "y": 373,
+     "width": 82,
+     "height": 60,
+     "fill": "#3a4458",
+     "strokeWidth": 1,
+     "fontSize": 27,
+     "textColor": "#ffd08a",
+     "bold": true,
+     "buttonAction": {
+      "trigger": "click",
+      "type": "editInput",
+      "target": "expression",
+      "operation": "insert",
+      "value": "+"
+     },
+     "layerId": "keypad",
+     "cornerRadius": 16,
+     "effect": {
+      "type": "shadow",
+      "blurX": 8,
+      "blurY": 8,
+      "color": "#000000",
+      "alpha": 0.5,
+      "distance": 4,
+      "angle": 90
+     },
+     "fontFamily": "Arial",
+     "gradient": {
+      "type": "linear",
+      "endColor": "#2c3444",
+      "angle": 90
+     },
+     "stroke": "#4f5b75"
+    }
+   ]
+  }
+ ]
+}
